@@ -625,6 +625,7 @@ class Purchases {
     final package = purchaseParams.package;
     final storeProduct = purchaseParams.product;
     final subscriptionOption = purchaseParams.subscriptionOption;
+    final oneTimePurchaseOfferDetails = purchaseParams.oneTimePurchaseOfferDetails;
     final productChangeInfo = purchaseParams.productChangeInfo;
     final googleProductChangeInfo = purchaseParams.googleProductChangeInfo;
     final googleIsPersonalizedPrice = purchaseParams.googleIsPersonalizedPrice;
@@ -640,7 +641,8 @@ class Purchases {
     final customerEmail = purchaseParams.customerEmail;
     final presentedOfferingContext = purchaseParams.package?.presentedOfferingContext ??
         purchaseParams.product?.presentedOfferingContext ??
-        purchaseParams.subscriptionOption?.presentedOfferingContext;
+        purchaseParams.subscriptionOption?.presentedOfferingContext ??
+        purchaseParams.oneTimePurchaseOfferDetails?.presentedOfferingContext;
     final presentedOfferingContextJson = presentedOfferingContext?.toJson();
     final purchaseArgs = <String, dynamic>{
       'googleOldProductIdentifier': oldProductIdentifier,
@@ -683,8 +685,17 @@ class Purchases {
         'productIdentifier': subscriptionOption.productId,
         'optionIdentifier': subscriptionOption.id,
       });
+    } else if (oneTimePurchaseOfferDetails != null) {
+      if (defaultTargetPlatform != TargetPlatform.android) {
+        throw UnsupportedPlatformException();
+      }
+      return await _invokeReturningPurchaseResult('purchaseOneTimePurchaseOfferDetails', {
+        ...purchaseArgs,
+        'productIdentifier': oneTimePurchaseOfferDetails.productId,
+        'optionIdentifier': oneTimePurchaseOfferDetails.offerId,
+      });
     } else {
-      throw ArgumentError('One of package, product or subscriptionOption must be set in PurchaseParams.');
+      throw ArgumentError('One of package, product, subscriptionOption or oneTimePurchaseOfferDetails must be set in PurchaseParams.');
     }
   }
 

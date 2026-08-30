@@ -17,6 +17,7 @@ export 'models/installments_info.dart';
 export 'models/introductory_price.dart';
 export 'models/offering_wrapper.dart';
 export 'models/offerings_wrapper.dart';
+export 'models/one_time_purchase_offer_details_wrapper.dart';
 export 'models/package_wrapper.dart';
 export 'models/period_unit.dart';
 export 'models/period_wrapper.dart';

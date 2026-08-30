@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_consistency, deprecated_member_use_from_same_package
 
 import 'google_product_change.dart';
+import 'one_time_purchase_offer_details_wrapper.dart';
 import 'package_wrapper.dart';
 import 'promotional_offer.dart';
 import 'store_product_change.dart';
@@ -13,6 +14,7 @@ class PurchaseParams {
   final Package? package;
   final StoreProduct? product;
   final SubscriptionOption? subscriptionOption;
+  final OneTimePurchaseOfferDetails? oneTimePurchaseOfferDetails;
   final StoreProductChangeInfo? productChangeInfo;
   @Deprecated('Use productChangeInfo')
   final GoogleProductChangeInfo? googleProductChangeInfo;
@@ -25,6 +27,7 @@ class PurchaseParams {
     this.package,
     this.product,
     this.subscriptionOption,
+    this.oneTimePurchaseOfferDetails,
     this.productChangeInfo,
     this.googleProductChangeInfo,
     this.googleIsPersonalizedPrice,
@@ -72,6 +75,7 @@ class PurchaseParams {
     String? customerEmail,
   }) : this._(
           package,
+          null,
           null,
           null,
           productChangeInfo,
@@ -124,6 +128,7 @@ class PurchaseParams {
           null,
           storeProduct,
           null,
+          null,
           productChangeInfo,
           googleProductChangeInfo,
           googleIsPersonalizedPrice,
@@ -163,11 +168,39 @@ class PurchaseParams {
           null,
           null,
           subscriptionOption,
+          null,
           productChangeInfo,
           googleProductChangeInfo,
           googleIsPersonalizedPrice,
           null,
           null,
           customerEmail,
+        );
+
+  /// Creates purchase parameters for a one-time purchase offer. Google Play-only.
+  ///
+  /// [oneTimePurchaseOfferDetails] The one-time purchase offer details to purchase.
+  ///
+  /// [googleIsPersonalizedPrice] Android and Google Play only. Optional boolean indicates
+  /// personalized pricing on products available for purchase in the EU.
+  /// For compliance with EU regulations. User will see "This price has been
+  /// customized for you" in the purchase dialog when true.
+  /// See https://developer.android.com/google/play/billing/integrate#personalized-price
+  /// for more info.
+  ///
+  const PurchaseParams.oneTimePurchaseOfferDetails(
+    OneTimePurchaseOfferDetails oneTimePurchaseOfferDetails, {
+    bool? googleIsPersonalizedPrice,
+  }) : this._(
+          null,
+          null,
+          null,
+          oneTimePurchaseOfferDetails,
+          null,
+          null,
+          googleIsPersonalizedPrice,
+          null,
+          null,
+          null,
         );
 }

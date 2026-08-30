@@ -183,6 +183,14 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                 purchaseSubscriptionOption(productIdentifier, optionIdentifier, googleOldProductIdentifer,
                         storeReplacementMode, googleIsPersonalizedPrice, presentedOfferingContext, result);
                 break;
+            case "purchaseOneTimePurchaseOfferDetails":
+                productIdentifier = call.argument("productIdentifier");
+                optionIdentifier = call.argument("optionIdentifier");
+                googleIsPersonalizedPrice = call.argument("googleIsPersonalizedPrice");
+                presentedOfferingContext = call.argument("presentedOfferingContext");
+                purchaseOneTimePurchaseOfferDetails(productIdentifier, optionIdentifier,
+                         googleIsPersonalizedPrice, presentedOfferingContext, result);
+                break;
             case "getAppUserID":
                 getAppUserID(result);
                 break;
@@ -587,6 +595,20 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                 null,                           // addOnSubscriptionOptions
                 null,                           // addOnPackages
                 storeReplacementMode);          // storeReplacementModeString
+    }
+
+    private void purchaseOneTimePurchaseOfferDetails(final String productIdentifier,
+            final String optionIdentifier,
+            @Nullable final Boolean googleIsPersonalizedPrice,
+            @Nullable final Map<String, Object> presentedOfferingContext,
+            final Result result) {
+        CommonKt.purchaseOneTimePurchaseOfferDetails(
+                activity,
+                productIdentifier,              // productIdentifier
+                optionIdentifier,               // optionIdentifier
+                googleIsPersonalizedPrice,      // googleIsPersonalizedPrice
+                presentedOfferingContext,       // presentedOfferingContext
+                getOnResult(result));           // onResult
     }
 
     private void getAppUserID(final Result result) {

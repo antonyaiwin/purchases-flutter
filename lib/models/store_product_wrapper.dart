@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import 'introductory_price.dart';
 import 'map_helpers.dart';
+import 'one_time_purchase_offer_details_wrapper.dart';
 import 'presented_offering_context_wrapper.dart';
 import 'product_category.dart';
 import 'store_product_discount.dart';
@@ -40,6 +41,12 @@ class StoreProduct extends Equatable {
 
   /// Collection of subscription options for a product. Google Play only.
   final List<SubscriptionOption>? subscriptionOptions;
+
+  /// Default one-time purchase offer for a non-subscription product. Google Play only.
+  final OneTimePurchaseOfferDetails? defaultOneTimeOffer;
+
+  /// Collection of one-time purchase offer details for a non-subscription product. Google Play only.
+  final List<OneTimePurchaseOfferDetails>? oneTimePurchaseOfferDetailsList;
 
   /// Offering context this package belongs to.
   /// Null if not using offerings or if fetched directly from store via getProducts
@@ -88,6 +95,8 @@ class StoreProduct extends Equatable {
     this.productCategory,
     this.defaultOption,
     this.subscriptionOptions,
+    this.defaultOneTimeOffer,
+    this.oneTimePurchaseOfferDetailsList,
     this.presentedOfferingContext,
     this.subscriptionPeriod,
     this.pricePerWeek,
@@ -110,6 +119,8 @@ class StoreProduct extends Equatable {
       productCategory: productCategoryFromJson(json['productCategory']),
       defaultOption: json['defaultOption'] != null ? SubscriptionOption.fromJson(Map<String, dynamic>.from(json['defaultOption'])) : null,
       subscriptionOptions: json['subscriptionOptions'] != null ? (json['subscriptionOptions'] as List).map((e) => SubscriptionOption.fromJson(Map<String, dynamic>.from(e))).toList() : null,
+      defaultOneTimeOffer: json['defaultOneTimeOffer'] != null ? OneTimePurchaseOfferDetails.fromJson(Map<String, dynamic>.from(json['defaultOneTimeOffer'])) : null,
+      oneTimePurchaseOfferDetailsList: json['oneTimePurchaseOfferDetailsList'] != null ? (json['oneTimePurchaseOfferDetailsList'] as List).map((e) => OneTimePurchaseOfferDetails.fromJson(Map<String, dynamic>.from(e))).toList() : null,
       presentedOfferingContext: json['presentedOfferingContext'] != null ? PresentedOfferingContext.fromJson(Map<String, dynamic>.from(json['presentedOfferingContext'])) : null,
       subscriptionPeriod: json['subscriptionPeriod'] as String?,
       pricePerWeek: json['pricePerWeek'] != null ? (json['pricePerWeek'] as num).toDouble() : null,
@@ -133,6 +144,8 @@ class StoreProduct extends Equatable {
     productCategory,
     defaultOption,
     subscriptionOptions,
+    defaultOneTimeOffer,
+    oneTimePurchaseOfferDetailsList,
     presentedOfferingContext,
     subscriptionPeriod,
     pricePerWeek,
